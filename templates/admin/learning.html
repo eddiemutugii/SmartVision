@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Admin Learning Hub - SmartVision WasteSort{% endblock %}
+{% block content %}
+<div class="sv-admin-layout">
+  {% set active = 'learning' %}
+  {% include "admin/_sidebar.html" %}
+  <section class="sv-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="sv-title mb-0">Learning Content Management</h2>
+      <a class="btn sv-btn" href="{{ url_for('admin_learning_create') }}">Create Content</a>
+    </div>
+    {% for item in content %}
+      <div class="sv-result mb-2">
+        <div class="d-flex justify-content-between">
+          <strong>{{ item.title }}</strong>
+          <span class="badge text-bg-success">{{ item.category }}</span>
+        </div>
+        <p class="mb-1 mt-2">{{ item.content }}</p>
+        <a class="btn btn-outline-success btn-sm" href="{{ url_for('admin_learning_edit', content_id=item.id) }}">Edit</a>
+        <form method="POST" action="{{ url_for('admin_learning_delete', content_id=item.id) }}" class="d-inline">
+          <button class="btn btn-outline-danger btn-sm" type="submit">Delete</button>
+        </form>
+      </div>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

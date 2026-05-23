@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Admin Challenges - SmartVision WasteSort{% endblock %}
+{% block content %}
+<div class="sv-admin-layout">
+  {% set active = 'challenges' %}
+  {% include "admin/_sidebar.html" %}
+  <section class="sv-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="sv-title mb-0">Challenge Management</h2>
+      <a class="btn sv-btn" href="{{ url_for('admin_challenges_create') }}">Create Challenge</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead><tr><th>Title</th><th>Target</th><th>Reward</th><th>Range</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for c in challenges %}
+          <tr>
+            <td><strong>{{ c.title }}</strong><div class="small text-muted">{{ c.description }}</div></td>
+            <td>{{ c.target }}</td>
+            <td>{{ c.reward_points }}</td>
+            <td>{{ c.start_date }} to {{ c.end_date }}</td>
+            <td>
+              <a class="btn btn-outline-success btn-sm" href="{{ url_for('admin_challenges_edit', challenge_id=c.id) }}">Edit</a>
+              <form method="POST" action="{{ url_for('admin_challenges_delete', challenge_id=c.id) }}" class="d-inline">
+                <button class="btn btn-outline-danger btn-sm" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

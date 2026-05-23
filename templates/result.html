@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Result - SmartVision WasteSort{% endblock %}
+
+{% block content %}
+  <div class="row g-4 align-items-start">
+    <div class="col-12 col-lg-6">
+      <div class="sv-card">
+        <h2 class="sv-title mb-3">Uploaded image</h2>
+        <img
+          src="{{ url_for('static', filename=image.image_path) }}"
+          alt="Uploaded waste image"
+          class="img-fluid sv-img"
+        />
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="sv-card">
+        <h2 class="sv-title mb-3">Classification result</h2>
+
+        {% if image.category %}
+          <div class="sv-result">
+            <div class="sv-result-row">
+              <span class="sv-result-label">Category</span>
+              <span class="sv-result-value">{{ image.category }}</span>
+            </div>
+            <div class="sv-result-row">
+              <span class="sv-result-label">Confidence</span>
+              <span class="sv-result-value">{{ "%.2f"|format(image.confidence) }}</span>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <div class="sv-reco-title">Recommendation</div>
+            <div class="sv-reco-box">{{ image.recommendation }}</div>
+          </div>
+        {% else %}
+          <div class="alert alert-warning">No classification found for this image.</div>
+        {% endif %}
+
+        <div class="mt-4 d-flex flex-wrap gap-2">
+          <a class="btn sv-btn" href="{{ url_for('upload') }}">Upload another</a>
+          <a class="btn sv-btn-ghost" href="{{ url_for('history') }}">View history</a>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

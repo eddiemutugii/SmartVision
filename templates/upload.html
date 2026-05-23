@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Upload - SmartVision WasteSort{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-7">
+      <div class="sv-card">
+        <h2 class="sv-title">Upload waste image</h2>
+        <p class="text-muted mb-4">Supported formats: png, jpg, jpeg, gif, webp</p>
+        <a class="btn sv-btn-ghost mb-3" href="{{ url_for('scan') }}">Scan in Real-Time</a>
+
+        <form method="POST" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Choose an image</label>
+            <input class="form-control" name="image" type="file" accept="image/*" required />
+          </div>
+
+          <div class="mb-3">
+            <img id="preview" alt="Image preview" class="sv-preview d-none" />
+          </div>
+
+          <button class="btn sv-btn w-100" type="submit">Classify</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
+

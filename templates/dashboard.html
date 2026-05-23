@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - SmartVision WasteSort{% endblock %}
+
+{% block content %}
+  <div class="row g-3">
+    <div class="col-12 col-lg-8">
+      <div class="sv-card h-100">
+        <h2 class="sv-title mb-2">Gamification Panel</h2>
+        <div class="row g-3 mb-3">
+          <div class="col-6 col-md-4">
+            <div class="sv-metric">
+              <div class="label">Points</div>
+              <div class="value">{{ stats.points }}</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="sv-metric">
+              <div class="label">Streak</div>
+              <div class="value">{{ stats.streak }}d</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <form method="POST" action="{{ url_for('recycle_action') }}">
+              <label class="form-label fw-semibold">Simulate recycling action</label>
+              <div class="input-group">
+                <select class="form-select" name="category">
+                  <option>Plastic</option>
+                  <option>Glass</option>
+                  <option>Paper</option>
+                  <option>Organic</option>
+                  <option>E-waste</option>
+                </select>
+                <button class="btn sv-btn" type="submit">+20 pts</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <h5 class="fw-bold mb-2">Badges</h5>
+          {% if badges %}
+            {% for badge in badges %}
+              <span class="badge text-bg-success me-1 mb-1">{{ badge }}</span>
+            {% endfor %}
+          {% else %}
+            <p class="text-muted mb-0">Keep scanning to unlock badges.</p>
+          {% endif %}
+        </div>
+
+        <h5 class="fw-bold mb-2">Active Weekly Challenges</h5>
+        <div class="row g-2">
+          {% for challenge in challenges %}
+            <div class="col-12 col-md-6">
+              <div class="sv-result">
+                <div class="fw-semibold">{{ challenge.title }}</div>
+                <div class="small text-muted">{{ challenge.description }}</div>
+                <div class="small mt-2">Progress: {{ challenge.progress }}/{{ challenge.target }}</div>
+                <div class="progress mt-1" role="progressbar">
+                  <div
+                    class="progress-bar bg-success"
+                    style="width: {{ ((challenge.progress / challenge.target) * 100) if challenge.target else 0 }}%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <div class="sv-card h-100">
+        <h2 class="sv-title mb-3">Leaderboard</h2>
+        <ol class="ps-3 mb-0">
+          {% for row in leaderboard %}
+            <li class="mb-2">
+              <span class="fw-semibold">{{ row.username }}</span>
+              <span class="text-muted">- {{ row.points }} pts, {{ row.streak }}d streak</span>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-12 col-lg-8">
+      <div class="sv-card">
+        <h2 class="sv-title mb-2">User Analytics</h2>
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <div class="sv-metric">
+              <div class="label">Total Uploads</div>
+              <div class="value">{{ overview.total_uploads }}</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="sv-metric">
+              <div class="label">Recycling Rate</div>
+              <div class="value">{{ overview.recycling_rate }}%</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="sv-metric">
+              <div class="label">CO2 Saved</div>
+              <div class="value">{{ impact.co2_saved_kg }}kg</div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 mt-2">
+          <div class="col-12 col-md-6"><canvas id="wastePieChart"></canvas></div>
+          <div class="col-12 col-md-6"><canvas id="weeklyLineChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-4">
+      <div class="sv-card">
+        <h2 class="sv-title mb-2">Environmental Impact</h2>
+        <ul class="list-group">
+          <li class="list-group-item d-flex justify-content-between"><span>CO2 saved</span><strong>{{ impact.co2_saved_kg }} kg</strong></li>
+          <li class="list-group-item d-flex justify-content-between"><span>Plastic reduced</span><strong>{{ impact.plastic_reduced_kg }} kg</strong></li>
+          <li class="list-group-item d-flex justify-content-between"><span>Energy saved</span><strong>{{ impact.energy_saved_kwh }} kWh</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

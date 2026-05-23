@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Quiz - SmartVision WasteSort{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+      <div class="sv-card">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <h2 class="sv-title mb-0">Interactive Quiz</h2>
+          <form method="GET" action="{{ url_for('quiz') }}" class="d-flex gap-2">
+            <select class="form-select" name="category">
+              <option value="">All categories</option>
+              {% for category in categories %}
+                <option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ category }}</option>
+              {% endfor %}
+            </select>
+            <button class="btn sv-btn" type="submit">Filter</button>
+          </form>
+        </div>
+        <form id="quizForm" method="POST" action="{{ url_for('quiz') }}">
+          <input type="hidden" name="category" value="{{ selected_category if selected_category else '' }}" />
+          <input type="hidden" name="answers_json" id="answersJson" value="{}" />
+          {% for question in questions %}
+            <div class="sv-result mb-3">
+              <p class="fw-semibold mb-2">{{ loop.index }}. {{ question.question }}</p>
+              {% for option in question.options %}
+                <div class="form-check">
+                  <input class="form-check-input quiz-answer" type="radio" name="q-{{ question.id }}" value="{{ option }}" />
+                  <label class="form-check-label">{{ option }}</label>
+                </div>
+              {% endfor %}
+              <div class="small text-muted mt-2">Category: {{ question.category }}</div>
+            </div>
+          {% endfor %}
+          {% if questions|length == 0 %}
+            <p class="text-muted">No quiz questions available for this category.</p>
+          {% endif %}
+          <button class="btn sv-btn" type="submit">Submit Quiz</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

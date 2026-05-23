@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Learning Hub - SmartVision WasteSort{% endblock %}
+
+{% block content %}
+  <div class="row g-3">
+    <div class="col-12 col-lg-3">
+      <div class="sv-card">
+        <h3 class="sv-title h5">Waste Categories</h3>
+        <div class="list-group">
+          <a href="{{ url_for('learning') }}" class="list-group-item list-group-item-action {% if not selected_category %}active{% endif %}">
+            All
+          </a>
+          {% for category in categories %}
+            <a
+              href="{{ url_for('learning_category', category=category) }}"
+              class="list-group-item list-group-item-action {% if selected_category == category %}active{% endif %}"
+            >
+              {{ category }}
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-9">
+      <div class="sv-card">
+        <h2 class="sv-title mb-2">Waste Learning Hub</h2>
+        <p class="text-muted">Explore disposal methods, environmental impact, and practical recycling guidance.</p>
+        {% for item in content %}
+          <div class="sv-result mb-2">
+            <div class="d-flex justify-content-between align-items-center">
+              <strong>{{ item.title }}</strong>
+              <span class="badge text-bg-success">{{ item.category }}</span>
+            </div>
+            <p class="mb-1 mt-2">{{ item.content }}</p>
+            <small class="text-muted">Type: {{ item.type }}</small>
+          </div>
+        {% endfor %}
+        {% if content|length == 0 %}
+          <p class="text-muted mb-0">No content yet for this category.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

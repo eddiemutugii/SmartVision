@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Real-Time Scan - SmartVision WasteSort{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+      <div class="sv-card">
+        <h2 class="sv-title mb-3">Camera Scanning</h2>
+        <p class="text-muted">Use your device camera to capture waste items and classify in real time.</p>
+        <div class="row g-3">
+          <div class="col-12 col-md-7">
+            <video id="cameraFeed" autoplay playsinline class="w-100 sv-img"></video>
+          </div>
+          <div class="col-12 col-md-5">
+            <canvas id="captureCanvas" class="d-none"></canvas>
+            <button id="startCameraBtn" class="btn sv-btn w-100 mb-2" type="button">Start Camera</button>
+            <button id="scanFrameBtn" class="btn sv-btn-ghost w-100 mb-3" type="button">Scan Current Frame</button>
+            <div id="scanResult" class="sv-result d-none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/scan.js') }}"></script>
+{% endblock %}

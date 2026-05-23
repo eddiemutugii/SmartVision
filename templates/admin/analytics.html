@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Admin Analytics - SmartVision WasteSort{% endblock %}
+{% block content %}
+<div class="sv-admin-layout">
+  {% set active = 'analytics' %}
+  {% include "admin/_sidebar.html" %}
+  <section>
+    <div class="row g-3 mb-3">
+      <div class="col-12 col-md-3"><div class="sv-metric"><div class="label">Waste Processed</div><div class="value">{{ metrics.total_uploads }}</div></div></div>
+      <div class="col-12 col-md-3"><div class="sv-metric"><div class="label">CO2 Saved</div><div class="value">{{ metrics.total_co2_saved_kg }}kg</div></div></div>
+      <div class="col-12 col-md-3"><div class="sv-metric"><div class="label">Plastic Reduced</div><div class="value">{{ metrics.total_plastic_reduced_kg }}kg</div></div></div>
+      <div class="col-12 col-md-3"><div class="sv-metric"><div class="label">Energy Saved</div><div class="value">{{ metrics.total_energy_saved_kwh }}kWh</div></div></div>
+    </div>
+    <div class="sv-card">
+      <h2 class="sv-title mb-3">Leaderboard</h2>
+      <ol class="ps-3">
+        {% for row in leaderboard %}
+          <li><strong>{{ row.username }}</strong> - {{ row.points }} pts</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+</div>
+{% endblock %}

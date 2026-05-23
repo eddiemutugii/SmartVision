@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Admin Quiz Management - SmartVision WasteSort{% endblock %}
+{% block content %}
+<div class="sv-admin-layout">
+  {% set active = 'quiz' %}
+  {% include "admin/_sidebar.html" %}
+  <section class="sv-card">
+    <h2 class="sv-title mb-3">Quiz Question Management</h2>
+    <form method="POST" class="mb-4">
+      <div class="mb-2"><label class="form-label">Question</label><input class="form-control" name="question" required /></div>
+      <div class="mb-2"><label class="form-label">Options (one per line)</label><textarea class="form-control" name="options" rows="4" required></textarea></div>
+      <div class="row g-2">
+        <div class="col-md-6"><label class="form-label">Correct Answer</label><input class="form-control" name="correct_answer" required /></div>
+        <div class="col-md-6"><label class="form-label">Category</label><input class="form-control" name="category" required /></div>
+      </div>
+      <button class="btn sv-btn mt-3" type="submit">Add Question</button>
+    </form>
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead><tr><th>Question</th><th>Category</th><th>Correct Answer</th><th></th></tr></thead>
+        <tbody>
+          {% for q in questions %}
+          <tr>
+            <td>{{ q.question }}</td>
+            <td>{{ q.category }}</td>
+            <td>{{ q.correct_answer }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('admin_quiz_delete', question_id=q.id) }}">
+                <button class="btn btn-outline-danger btn-sm" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+<aside class="sv-sidebar">
+  <div class="sv-sidebar-title">Admin Navigation</div>
+  <a class="sv-sidebar-link {% if active == 'dashboard' %}active{% endif %}" href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+  <a class="sv-sidebar-link {% if active == 'users' %}active{% endif %}" href="{{ url_for('admin_users') }}">Users</a>
+  <a class="sv-sidebar-link {% if active == 'challenges' %}active{% endif %}" href="{{ url_for('admin_challenges') }}">Challenges</a>
+  <a class="sv-sidebar-link {% if active == 'analytics' %}active{% endif %}" href="{{ url_for('admin_analytics') }}">Analytics</a>
+  <a class="sv-sidebar-link {% if active == 'learning' %}active{% endif %}" href="{{ url_for('admin_learning') }}">Learning Hub</a>
+  <a class="sv-sidebar-link {% if active == 'classifications' %}active{% endif %}" href="{{ url_for('admin_classifications') }}">Classifications</a>
+  <a class="sv-sidebar-link {% if active == 'quiz' %}active{% endif %}" href="{{ url_for('admin_quiz_manage') }}">Quiz Management</a>
+  <hr />
+  <a class="sv-sidebar-link" href="{{ url_for('logout') }}">Logout</a>
+</aside>

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Manage Users - SmartVision WasteSort{% endblock %}
+
+{% block content %}
+  <div class="sv-admin-layout">
+    {% set active = 'users' %}
+    {% include "admin/_sidebar.html" %}
+
+    <section class="sv-card">
+      <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+        <div>
+          <h2 class="sv-title mb-0">Manage Users</h2>
+          <p class="text-muted mb-0">Promote/demote roles. Only admins can access this area.</p>
+        </div>
+      </div>
+
+      <div class="table-responsive mt-3">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th scope="col">User</th>
+              <th scope="col">Email</th>
+              <th scope="col">Role</th>
+              <th scope="col">Stats</th>
+              <th scope="col">Completed Challenges</th>
+              <th scope="col">Created</th>
+              <th scope="col" style="width: 280px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in users %}
+              <tr>
+                <td class="fw-semibold">{{ u.username }}</td>
+                <td class="text-muted">{{ u.email }}</td>
+                <td>
+                  <form method="POST" action="{{ url_for('admin_users') }}" class="d-flex gap-2 align-items-center mb-2">
+                    <input type="hidden" name="user_id" value="{{ u.id }}" />
+                    <input type="hidden" name="action" value="role" />
+                    <select name="role" class="form-select form-select-sm" style="min-width: 120px;">
+                      <option value="user" {% if u.role == 'user' %}selected{% endif %}>user</option>
+                      <option value="admin" {% if u.role == 'admin' %}selected{% endif %}>admin</option>
+                    </select>
+                    <button type="submit" class="btn sv-btn btn-sm">Update</button>
+                  </form>
+                </td>
+                <td class="small">
+                  <div>Points: <strong>{{ u.points }}</strong></div>
+                  <div>Streak: <strong>{{ u.streak }}</strong></div>
+                </td>
+                <td>{{ u.completed_challenges }}</td>
+                <td class="text-muted">
+                  {{ u.created_at.strftime("%Y-%m-%d %H:%M") if u.created_at else "" }}
+                </td>
+                <td>
+                  <form method="POST" action="{{ url_for('admin_users') }}" class="d-inline">
+                    <input type="hidden" name="user_id" value="{{ u.id }}" />
+                    <input type="hidden" name="action" value="reset_points" />
+                    <button type="submit" class="btn btn-outline-warning btn-sm">Reset Points</button>
+                  </form>
+                  <form method="POST" action="{{ url_for('admin_users') }}" class="d-inline">
+                    <input type="hidden" name="user_id" value="{{ u.id }}" />
+                    <input type="hidden" name="action" value="toggle_active" />
+                    <input type="hidden" name="is_active" value="{{ 0 if u.is_active else 1 }}" />
+                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                      {{ "Disable" if u.is_active else "Enable" }}
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+            {% if users|length == 0 %}
+              <tr><td colspan="7" class="text-center text-muted py-4">No users found.</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+{% endblock %}
+

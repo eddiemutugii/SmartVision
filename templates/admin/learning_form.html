@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Learning Form - SmartVision WasteSort{% endblock %}
+{% block content %}
+<div class="sv-admin-layout">
+  {% set active = 'learning' %}
+  {% include "admin/_sidebar.html" %}
+  <section class="sv-card">
+    <h2 class="sv-title mb-3">{{ "Create" if mode == "create" else "Edit" }} Learning Content</h2>
+    <form method="POST">
+      <div class="mb-2"><label class="form-label">Title</label><input class="form-control" name="title" value="{{ item.title if item else '' }}" required /></div>
+      <div class="mb-2"><label class="form-label">Category</label><input class="form-control" name="category" value="{{ item.category if item else '' }}" required /></div>
+      <div class="mb-2"><label class="form-label">Type</label><input class="form-control" name="type" value="{{ item.type if item else 'guide' }}" required /></div>
+      <div class="mb-2"><label class="form-label">Content</label><textarea class="form-control" rows="7" name="content" required>{{ item.content if item else '' }}</textarea></div>
+      <button class="btn sv-btn" type="submit">Save</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

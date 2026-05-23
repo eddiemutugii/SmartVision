@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Home - SmartVision WasteSort{% endblock %}
+
+{% block content %}
+  <div class="sv-hero">
+    <div class="sv-hero-inner">
+      <h1 class="sv-hero-title">Welcome to SmartVision WasteSort</h1>
+      <p class="sv-hero-subtitle">
+        Upload an image of waste and get a category plus a practical disposal recommendation.
+      </p>
+      <a class="btn sv-btn btn-lg" href="{{ url_for('upload') }}">Upload an image</a>
+    </div>
+  </div>
+{% endblock %}
+

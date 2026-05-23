@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - SmartVision WasteSort{% endblock %}
+
+{% block content %}
+  <div class="sv-admin-layout">
+    {% set active = 'dashboard' %}
+    {% include "admin/_sidebar.html" %}
+
+    <section>
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <div class="sv-metric">
+            <div class="label">Total Users</div>
+            <div class="value">{{ metrics.total_users }}</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="sv-metric">
+            <div class="label">Total Uploads</div>
+            <div class="value">{{ metrics.total_uploads }}</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="sv-metric">
+            <div class="label">Most Common Waste Type</div>
+            <div class="value">{{ metrics.most_common_waste_type if metrics.most_common_waste_type else 'N/A' }}</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="sv-metric">
+            <div class="label">Total Points Awarded</div>
+            <div class="value">{{ metrics.total_points_awarded }}</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="sv-metric">
+            <div class="label">Active Users (7d)</div>
+            <div class="value">{{ metrics.active_users_7d }}</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="sv-metric">
+            <div class="label">Total CO2 Saved</div>
+            <div class="value">{{ metrics.total_co2_saved_kg }}kg</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sv-card mt-3">
+        <h2 class="sv-title mb-3">System Charts</h2>
+        <div class="row g-3">
+          <div class="col-12 col-md-4"><canvas id="adminWastePie"></canvas></div>
+          <div class="col-12 col-md-4"><canvas id="adminUploadLine"></canvas></div>
+          <div class="col-12 col-md-4"><canvas id="adminEngagementBar"></canvas></div>
+        </div>
+      </div>
+    </section>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+{% endblock %}
+

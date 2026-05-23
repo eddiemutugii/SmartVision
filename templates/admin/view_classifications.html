@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}View Classifications - SmartVision WasteSort{% endblock %}
+
+{% block content %}
+  <div class="sv-admin-layout">
+    {% set active = 'classifications' %}
+    {% include "admin/_sidebar.html" %}
+
+    <section class="sv-card">
+      <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+        <div>
+          <h2 class="sv-title mb-0">All Classifications</h2>
+          <p class="text-muted mb-0">Browse every uploaded waste image and its model output.</p>
+        </div>
+      </div>
+      <form method="GET" class="row g-2 mt-1 mb-2">
+        <div class="col-12 col-md-3">
+          <select class="form-select" name="category">
+            <option value="">All categories</option>
+            {% for c in categories %}
+              <option value="{{ c }}" {% if filters.category == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-12 col-md-3">
+          <select class="form-select" name="username">
+            <option value="">All users</option>
+            {% for u in users %}
+              <option value="{{ u }}" {% if filters.username == u %}selected{% endif %}>{{ u }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-6 col-md-2"><input class="form-control" type="date" name="start_date" value="{{ filters.start_date }}" /></div>
+        <div class="col-6 col-md-2"><input class="form-control" type="date" name="end_date" value="{{ filters.end_date }}" /></div>
+        <div class="col-12 col-md-2 d-grid"><button class="btn sv-btn" type="submit">Filter</button></div>
+      </form>
+
+      <div class="table-responsive mt-3">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Image</th>
+              <th scope="col">User</th>
+              <th scope="col">Category</th>
+              <th scope="col">Confidence</th>
+              <th scope="col">Recommendation</th>
+              <th scope="col">Uploaded</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in rows %}
+              <tr>
+                <td style="width: 120px;">
+                  <img src="{{ url_for('static', filename=row.image_path) }}" alt="Waste thumbnail" class="sv-thumb"/>
+                </td>
+                <td class="fw-semibold">{{ row.user_name }}</td>
+                <td>{{ row.category }}</td>
+                <td class="text-muted">{{ "%.2f"|format(row.confidence) }}</td>
+                <td style="max-width: 360px;">
+                  <span class="sv-reco-inline">{{ row.recommendation }}</span>
+                </td>
+                <td class="text-muted">{{ row.upload_date.strftime("%Y-%m-%d %H:%M") if row.upload_date else "" }}</td>
+              </tr>
+            {% endfor %}
+            {% if rows|length == 0 %}
+              <tr><td colspan="6" class="text-center text-muted py-4">No classifications yet.</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+{% endblock %}
+

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Challenge Form - SmartVision WasteSort{% endblock %}
+{% block content %}
+<div class="sv-admin-layout">
+  {% set active = 'challenges' %}
+  {% include "admin/_sidebar.html" %}
+  <section class="sv-card">
+    <h2 class="sv-title mb-3">{{ "Create" if mode == "create" else "Edit" }} Challenge</h2>
+    <form method="POST">
+      <div class="mb-2"><label class="form-label">Title</label><input class="form-control" name="title" value="{{ challenge.title if challenge else '' }}" required /></div>
+      <div class="mb-2"><label class="form-label">Description</label><textarea class="form-control" name="description" required>{{ challenge.description if challenge else '' }}</textarea></div>
+      <div class="row g-2">
+        <div class="col-md-3"><label class="form-label">Target</label><input class="form-control" type="number" min="1" name="target" value="{{ challenge.target if challenge else 1 }}" required /></div>
+        <div class="col-md-3"><label class="form-label">Reward Points</label><input class="form-control" type="number" min="1" name="reward_points" value="{{ challenge.reward_points if challenge else 50 }}" required /></div>
+        <div class="col-md-3"><label class="form-label">Start Date</label><input class="form-control" type="date" name="start_date" value="{{ challenge.start_date if challenge else '' }}" required /></div>
+        <div class="col-md-3"><label class="form-label">End Date</label><input class="form-control" type="date" name="end_date" value="{{ challenge.end_date if challenge else '' }}" required /></div>
+      </div>
+      <div class="row g-2 mt-1">
+        <div class="col-md-6">
+          <label class="form-label">Challenge Type</label>
+          <select class="form-select" name="challenge_type">
+            <option value="scan" {% if challenge and challenge.challenge_type == 'scan' %}selected{% endif %}>Scan</option>
+            <option value="recycle_category" {% if challenge and challenge.challenge_type == 'recycle_category' %}selected{% endif %}>Recycle Category</option>
+          </select>
+        </div>
+        <div class="col-md-6"><label class="form-label">Target Category (optional)</label><input class="form-control" name="target_category" value="{{ challenge.target_category if challenge else '' }}" /></div>
+      </div>
+      <button class="btn sv-btn mt-3" type="submit">Save Challenge</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}History - SmartVision WasteSort{% endblock %}
+
+{% block content %}
+  <div class="sv-card">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+      <div>
+        <h2 class="sv-title">Your upload history</h2>
+        <p class="text-muted mb-0">See each image, its category, and the recommendation.</p>
+      </div>
+      <a class="btn sv-btn" href="{{ url_for('upload') }}">Upload new</a>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Image</th>
+            <th scope="col">Category</th>
+            <th scope="col">Date</th>
+            <th scope="col">Recommendation</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+            <tr>
+              <td style="width: 120px;">
+                <img
+                  src="{{ url_for('static', filename=item.image_path) }}"
+                  alt="Waste thumbnail"
+                  class="sv-thumb"
+                />
+              </td>
+              <td>
+                {% if item.category %}
+                  <div class="fw-semibold">{{ item.category }}</div>
+                  <div class="text-muted small">{{ "%.2f"|format(item.confidence) }}</div>
+                {% else %}
+                  <span class="text-muted">N/A</span>
+                {% endif %}
+              </td>
+              <td class="text-muted">
+                {{ item.upload_date.strftime("%Y-%m-%d %H:%M") if item.upload_date else "" }}
+              </td>
+              <td style="max-width: 320px;">
+                {% if item.recommendation %}
+                  <span class="sv-reco-inline">{{ item.recommendation }}</span>
+                {% else %}
+                  <span class="text-muted">N/A</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          {% if items|length == 0 %}
+            <tr>
+              <td colspan="4" class="text-center text-muted py-4">No uploads yet.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
+
